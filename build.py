@@ -4,7 +4,8 @@ import json, os, random, shutil, tempfile, zipfile
 # Путь можно задать переменной окружения MC_SERVER_JAR, иначе ищется рядом со скриптом.
 PACK = os.path.dirname(os.path.abspath(__file__))
 JAR = os.environ.get('MC_SERVER_JAR', os.path.join(PACK, 'server-26.2.jar'))
-SRC = os.path.join(tempfile.mkdtemp(prefix='enchantqol-'), 'vanilla')
+_TMP = tempfile.TemporaryDirectory(prefix='enchantqol-')
+SRC = os.path.join(_TMP.name, 'vanilla')
 BUILD = os.path.join(PACK, 'build')
 VERSION = '1.0.0'
 
@@ -48,7 +49,7 @@ os.makedirs(BUILD, exist_ok=True)
 
 json.dump({
     'pack': {
-        'min_format': [107, 0],
+        'min_format': [107, 1],
         'max_format': [108, 0],
         'pack_format': 107,
         'description': 'Enchant QoL: treasure enchants in the table, top levels reachable at 30',

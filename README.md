@@ -25,8 +25,8 @@ Datapacks from that folder are picked up **only when the server starts** — `/r
 | enchantment | before | after | min_cost at max level |
 |---|---|---|---|
 | sharpness | 1, 11 | 6, 7 | 45 → 34 |
-| smite | 1, 9 | 6, 7 | 37 → 34 |
-| bane_of_arthropods | 1, 9 | 6, 7 | 37 → 34 |
+| smite | 5, 8 | 6, 7 | 37 → 34 |
+| bane_of_arthropods | 5, 8 | 6, 7 | 37 → 34 |
 | efficiency | 1, 10 | 1, 8 | 41 → 33 |
 | power | 1, 10 | 1, 8 | 41 → 33 |
 | quick_charge | 12, 20 | 12, 6 | 52 (min > max, never rolled) → 24 |
@@ -66,7 +66,7 @@ Tweak `COST_PATCH`, `WEIGHT_PATCH` and `TREASURE_IN_TABLE` at the top of the scr
 
 - `pack.mcmeta` must **not** contain `supported_formats`: the server logs
   `Pack key supported_formats is deprecated starting from pack format 82` and falls back to the legacy reader.
-  Correct form: `"min_format": [107, 0]`, `"max_format": [108, 0]`, `"pack_format": 107`.
+  Correct form: `"min_format": [107, 1]`, `"max_format": [108, 0]`, `"pack_format": 107`.
 - A datapack in `<world>/datapacks` does not appear after `/reload` — restart the server.
 - The pack must live in the `datapacks` folder of the **level name** from `server.properties`.
 - A datapack overwrites an enchantment file **whole** — the pack carries full copies of the vanilla JSONs.
