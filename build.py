@@ -1,13 +1,13 @@
 import json, os, random, shutil, tempfile, zipfile
 
-# Ванильные enchantment/*.json берутся прямо из серверного jar 26.2.
+# Ванильные enchantment/*.json берутся прямо из серверного jar 26.3.
 # Путь можно задать переменной окружения MC_SERVER_JAR, иначе ищется рядом со скриптом.
 PACK = os.path.dirname(os.path.abspath(__file__))
-JAR = os.environ.get('MC_SERVER_JAR', os.path.join(PACK, 'server-26.2.jar'))
+JAR = os.environ.get('MC_SERVER_JAR', os.path.join(PACK, 'server-26.3.jar'))
 _TMP = tempfile.TemporaryDirectory(prefix='enchantqol-')
 SRC = os.path.join(_TMP.name, 'vanilla')
 BUILD = os.path.join(PACK, 'build')
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 
 os.makedirs(SRC, exist_ok=True)
 with zipfile.ZipFile(JAR) as _z:
@@ -49,9 +49,9 @@ os.makedirs(BUILD, exist_ok=True)
 
 json.dump({
     'pack': {
-        'min_format': [107, 1],
-        'max_format': [108, 0],
-        'pack_format': 107,
+        'min_format': [121, 0],
+        'max_format': [121, 0],
+        'pack_format': 121,
         'description': 'Enchant QoL: treasure enchants in the table, top levels reachable at 30',
     }
 }, open(os.path.join(PACK, 'pack.mcmeta'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

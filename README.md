@@ -1,11 +1,17 @@
-# Enchant QoL — enchanting table datapack (26.2)
+# Enchant QoL — enchanting table datapack (26.3)
 
-Server-side datapack for Minecraft **26.2**. No mod, no resource pack: it only edits
+Server-side datapack for Minecraft **26.3**. No mod, no resource pack: it only edits
 `data/minecraft/enchantment/*.json` and the `#minecraft:in_enchanting_table` tag, which live entirely on the
 server. Vanilla clients need nothing.
 
-Ready-to-use file: `build/enchant-qol-1.0.0.zip` (see Releases) → drop into `<world>/datapacks/`.
+Ready-to-use file: `build/enchant-qol-1.0.1.zip` (see Releases) → drop into `<world>/datapacks/`.
 Datapacks from that folder are picked up **only when the server starts** — `/reload` does not rescan the folder.
+
+## 26.3
+
+Minecraft 26.3 перевёл предикаты условий на ключ `type` вместо `condition` и поднял формат данных до 121:
+`pack.mcmeta` теперь `min_format`/`max_format` `[121, 0]`, а базовые `enchantment/*.json` берутся из
+`server-26.3.jar` (в `build.py` это `MC_SERVER_JAR`). Правки `min_cost` и `weight` те же, что в 1.0.0.
 
 ## What it changes
 
@@ -38,7 +44,7 @@ Datapacks from that folder are picked up **only when the server starts** — `/r
 
 Simulation of the vanilla algorithm (20 000 rolls, 15 bookshelves), replicated from the bytecode of
 `EnchantmentHelper.getEnchantmentCost` / `selectEnchantment` / `getAvailableEnchantmentResults` in
-`server-26.2.jar`:
+`server-26.3.jar`:
 
 | what | before | after |
 |---|---|---|
